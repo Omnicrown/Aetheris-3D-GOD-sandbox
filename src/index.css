@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #0d131a;
+    color: #f0ede6;
+    font-family: var(--font-sans);
+    touch-action: none;
+    overscroll-behavior: none;
+  }
+}
+
+.hud-surface {
+  background-color: rgba(15, 23, 34, 0.68);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(233, 196, 106, 0.35);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+}
+
+.hud-surface-strong {
+  background-color: rgba(15, 23, 34, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(233, 196, 106, 0.35);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"].sandbox-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(233, 196, 106, 0.28);
+  outline: none;
+}
+
+input[type="range"].sandbox-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #e9c46a;
+  border: 2px solid #0f1722;
+  cursor: pointer;
+}
+
+input[type="range"].sandbox-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #e9c46a;
+  border: 2px solid #0f1722;
+  cursor: pointer;
+}
+
+/* Hide scrollbars inside horizontal mobile dock & top-bar strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Hide hotkey badges and bottom control hint line on touch or compact landscape viewports */
+@media (max-height: 520px), (pointer: coarse) {
+  .hud-hotkey,
+  .hud-hint-bar {
+    display: none !important;
+  }
+}
